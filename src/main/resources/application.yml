@@ -18,6 +18,9 @@ spring:
       test-on-borrow: false
       test-on-return: false
 
+  modulith:
+    detection-strategy: explicitly-annotated
+
   # Flyway
   flyway:
     enabled: ${SPRING_FLYWAY_ENABLED:true}
@@ -42,28 +45,15 @@ logging:
     org.springframework: info
 
 sa-token:
-  # token名称
   token-name: Authorization
-
-  # token有效期（秒）
-  # 7天
   timeout: 604800
-
-  # token最低活跃频率
-  # 1天
   activity-timeout: 86400
-
-  # 是否允许同一账号多地登录
   is-concurrent: true
-
-  # 同一账号最大登录数量
   max-login-count: 3
-
-  # token风格
   token-style: uuid
-
-  # 是否自动续签
   auto-renew: true
-
-  # 是否输出日志
   is-log: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs

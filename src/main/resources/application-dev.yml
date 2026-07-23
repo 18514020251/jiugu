@@ -5,6 +5,7 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:root123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+    # Druid
     druid:
       initial-size: 5
       max-active: 20
@@ -17,6 +18,9 @@ spring:
       test-on-borrow: false
       test-on-return: false
 
+  modulith:
+    detection-strategy: explicitly-annotated
+
   # Flyway
   flyway:
     enabled: ${SPRING_FLYWAY_ENABLED:true}
@@ -26,8 +30,8 @@ spring:
 # MinIO
 minio:
   endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
-  access-key: ${MINIO_ACCESS_KEY:123456}
-  secret-key: ${MINIO_SECRET_KEY:jqgu}
+  access-key: ${MINIO_ACCESS_KEY:jqgu}
+  secret-key: ${MINIO_SECRET_KEY:123456}
   bucket-name: ${MINIO_BUCKET_NAME:jiugu}
 
 server:
@@ -38,4 +42,15 @@ server:
 logging:
   level:
     com.zk.jiugu: debug
-    org.springframework: debug
+    org.springframework: info
+
+sa-token:
+  token-name: Authorization
+  timeout: 604800
+  activity-timeout: 86400
+  is-concurrent: true
+  max-login-count: 3
+  token-style: uuid
+  auto-renew: true
+  is-log: false
+

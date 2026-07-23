@@ -30,6 +30,7 @@
         <hutool.version>5.8.35</hutool.version>
         <minio.version>8.5.15</minio.version>
         <druid.version>1.2.23</druid.version>
+        <swagger.version>2.6.0</swagger.version>
     </properties>
 
 
@@ -119,6 +120,12 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
             <version>${mapstruct.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${swagger.version}</version>
         </dependency>
 
         <dependency>
