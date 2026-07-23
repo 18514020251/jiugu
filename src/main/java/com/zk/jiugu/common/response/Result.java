@@ -33,7 +33,7 @@ public class Result<T> {
 
     /* 返回null的成功情况 */
     public static <T> Result<T> success(){
-        return success();
+        return success(null);
     }
 
     /* 返回失败情况 */

@@ -24,6 +24,9 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
+import cn.dev33.satoken.exception.NotRoleException;
 
 import java.util.Arrays;
 
@@ -203,6 +206,70 @@ public class GlobalExceptionHandler {
                 request.getMethod(), request.getRequestURI(), exception.getName(),
                 exception.getValue(), requiredType);
         return fail(ErrorCodeEnum.PARAM_INVALID, message);
+    }
+
+    /**
+     * 处理 Sa-Token 未登录异常。
+     *
+     * 包括：
+     * 1. 未携带 Token
+     * 2. Token 无效
+     * 3. Token 已过期
+     * 4. 账号被顶下线
+     * 5. 账号被踢下线
+     */
+    @ExceptionHandler(NotLoginException.class)
+    public ResponseEntity<Result<Void>> handleNotLoginException(
+            NotLoginException exception,
+            HttpServletRequest request) {
+
+        log.warn(
+                "登录认证失败，method={}, uri={}, type={}, message={}",
+                request.getMethod(),
+                request.getRequestURI(),
+                exception.getType(),
+                exception.getMessage()
+        );
+
+        return fail(ErrorCodeEnum.UNAUTHORIZED);
+    }
+
+    /**
+     * 处理 Sa-Token 权限不足异常。
+     */
+    @ExceptionHandler(NotPermissionException.class)
+    public ResponseEntity<Result<Void>> handleNotPermissionException(
+            NotPermissionException exception,
+            HttpServletRequest request) {
+
+        log.warn(
+                "权限认证失败，method={}, uri={}, permission={}, message={}",
+                request.getMethod(),
+                request.getRequestURI(),
+                exception.getPermission(),
+                exception.getMessage()
+        );
+
+        return fail(ErrorCodeEnum.FORBIDDEN);
+    }
+
+    /**
+     * 处理 Sa-Token 角色不足异常。
+     */
+    @ExceptionHandler(NotRoleException.class)
+    public ResponseEntity<Result<Void>> handleNotRoleException(
+            NotRoleException exception,
+            HttpServletRequest request) {
+
+        log.warn(
+                "角色认证失败，method={}, uri={}, role={}, message={}",
+                request.getMethod(),
+                request.getRequestURI(),
+                exception.getRole(),
+                exception.getMessage()
+        );
+
+        return fail(ErrorCodeEnum.FORBIDDEN);
     }
 
     /**

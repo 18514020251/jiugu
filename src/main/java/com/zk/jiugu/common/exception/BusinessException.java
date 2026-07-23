@@ -16,6 +16,7 @@ import org.springframework.http.HttpStatus;
 public class BusinessException extends RuntimeException {
 
     private final int code;
+    private final HttpStatus httpStatus;
 
     /* 只传错误类型枚举调用 */
     public BusinessException(IErrorCode errorCode) {
