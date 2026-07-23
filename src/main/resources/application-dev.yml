@@ -5,7 +5,6 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:root123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
-    # Druid??????????Druid?
     druid:
       initial-size: 5
       max-active: 20
@@ -18,26 +17,24 @@ spring:
       test-on-borrow: false
       test-on-return: false
 
-  # Flyway????????
+  # Flyway
   flyway:
     enabled: ${SPRING_FLYWAY_ENABLED:true}
     baseline-on-migrate: true
     locations: classpath:db/flyway
 
-# MinIO??
+# MinIO
 minio:
   endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
   access-key: ${MINIO_ACCESS_KEY:minioadmin}
   secret-key: ${MINIO_SECRET_KEY:minioadmin}
   bucket-name: ${MINIO_BUCKET_NAME:jiugu}
 
-# ?????
 server:
   port: 8080
   servlet:
     context-path: /
 
-# ????
 logging:
   level:
     com.zk.jiugu: debug
