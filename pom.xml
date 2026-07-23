@@ -13,7 +13,6 @@
         <relativePath/>
     </parent>
 
-
     <groupId>com.zk</groupId>
     <artifactId>jiugu</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -21,33 +20,20 @@
     <name>jiugu</name>
     <description>酒谷商城项目</description>
 
-
     <properties>
-
         <java.version>21</java.version>
-
         <spring-modulith.version>1.3.0</spring-modulith.version>
-
         <mybatis-plus.version>3.5.9</mybatis-plus.version>
-
         <sa-token.version>1.39.0</sa-token.version>
-
         <mapstruct.version>1.6.3</mapstruct.version>
-
         <lombok.version>1.18.36</lombok.version>
-
         <hutool.version>5.8.35</hutool.version>
-
         <minio.version>8.5.15</minio.version>
-
         <druid.version>1.2.23</druid.version>
-
     </properties>
 
 
     <dependencies>
-
-
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -66,24 +52,17 @@
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
 
-
         <!-- 健康检查 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-
-
-
         <dependency>
             <groupId>org.springframework.modulith</groupId>
             <artifactId>spring-modulith-starter-core</artifactId>
             <version>${spring-modulith.version}</version>
         </dependency>
-
-
-
 
         <!-- MySQL -->
         <dependency>
@@ -100,6 +79,11 @@
             <version>${mybatis-plus.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
 
         <!-- 数据库连接池 -->
         <dependency>
@@ -164,9 +148,6 @@
             <version>${lombok.version}</version>
             <optional>true</optional>
         </dependency>
-
-
-
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
